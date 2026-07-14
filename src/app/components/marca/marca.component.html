@@ -1,0 +1,80 @@
+<section class="marca">
+  <div class="marca__toolbar">
+    <h4 class="marca__heading">{{ 'MARCA.FEATURED' | translate }} ({{ marcas().length }})</h4>
+
+    <div class="marca__controls">
+      <div class="marca__sort">
+        <button
+          type="button"
+          class="marca__sort-btn"
+          [class.marca__sort-btn--active]="sortField() === 'nombre'"
+          (click)="cambiarOrden('nombre')"
+        >
+          {{ 'MARCA.SORT_NAME' | translate }}
+          @if (sortField() === 'nombre') {
+            <span>{{ sortDir() === 'asc' ? '▲' : '▼' }}</span>
+          }
+        </button>
+        <button
+          type="button"
+          class="marca__sort-btn"
+          [class.marca__sort-btn--active]="sortField() === 'descripcion'"
+          (click)="cambiarOrden('descripcion')"
+        >
+          {{ 'MARCA.SORT_DESC' | translate }}
+          @if (sortField() === 'descripcion') {
+            <span>{{ sortDir() === 'asc' ? '▲' : '▼' }}</span>
+          }
+        </button>
+      </div>
+
+      <div class="marca__view-toggle">
+        <button
+          type="button"
+          [class.marca__view-btn--active]="viewMode() === 'mosaico'"
+          class="marca__view-btn"
+          (click)="cambiarVista('mosaico')"
+        >
+          {{ 'MARCA.VIEW_MOSAIC' | translate }}
+        </button>
+        <button
+          type="button"
+          [class.marca__view-btn--active]="viewMode() === 'galeria'"
+          class="marca__view-btn"
+          (click)="cambiarVista('galeria')"
+        >
+          {{ 'MARCA.VIEW_GALLERY' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  @if (cargando()) {
+    <p class="marca__state">{{ 'MARCA.LOADING' | translate }}</p>
+  }
+
+  @if (error()) {
+    <p class="marca__state marca__state--error">{{ error() }}</p>
+  }
+
+  @if (!cargando() && !error()) {
+    <div class="marca__grid" [class.marca__grid--galeria]="viewMode() === 'galeria'">
+      @for (item of marcasVisibles(); track item.id) {
+        <article class="marca__card">
+          <img class="marca__logo" [src]="item.imagen" [alt]="item.nombreMarca" />
+          <p class="marca__label">{{ 'MARCA.FIXED_LABEL' | translate }}</p>
+          <h5 class="marca__name">{{ item.nombreMarca }}</h5>
+          <p class="marca__promo">{{ item.promo }}</p>
+        </article>
+      }
+    </div>
+
+    @if (hayMasElementos()) {
+      <div class="marca__more">
+        <button type="button" class="marca__more-btn" (click)="verMas()">
+          {{ 'MARCA.MORE_BUTTON' | translate }}
+        </button>
+      </div>
+    }
+  }
+</section>

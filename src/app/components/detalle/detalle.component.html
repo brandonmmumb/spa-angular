@@ -1,0 +1,34 @@
+<section class="detalle">
+  <div class="detalle__blur-bg" aria-hidden="true"></div>
+
+  <div class="detalle__content container">
+    <h2 class="detalle__title">{{ 'DETALLE.TITLE' | translate }}</h2>
+
+    @if (cargando()) {
+      <p class="detalle__state">{{ 'DETALLE.LOADING' | translate }}</p>
+    }
+
+    @if (error()) {
+      <p class="detalle__state detalle__state--error">{{ error() }}</p>
+    }
+
+    @if (!cargando() && !error()) {
+      <div class="detalle__grid">
+        @for (item of destacados(); track item.id) {
+          <article class="detalle__card">
+            <img class="detalle__img" [src]="item.imagen" [alt]="item.nombreMarca" />
+            <p class="detalle__fixed-label">{{ 'DETALLE.FIXED_LABEL' | translate }}</p>
+            <h5 class="detalle__name">{{ item.nombreMarca }}</h5>
+            <p class="detalle__promo">{{ item.promo }}</p>
+          </article>
+        }
+      </div>
+    }
+
+    <div class="detalle__cta">
+      <button type="button" class="detalle__cta-btn">
+        {{ 'DETALLE.CTA' | translate }}
+      </button>
+    </div>
+  </div>
+</section>

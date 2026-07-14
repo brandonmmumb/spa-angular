@@ -1,0 +1,15 @@
+<app-header></app-header>
+
+<main class="app-main">
+  <app-table></app-table>
+
+  <app-menu (categoriaSeleccionada)="onCategoriaSeleccionada($event)"></app-menu>
+
+  <div class="container">
+    <app-marca [idCategoria]="idCategoriaActiva()"></app-marca>
+  </div>
+
+  <app-detalle></app-detalle>
+</main>
+
+<app-footer></app-footer>

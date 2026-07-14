@@ -1,0 +1,73 @@
+<header class="header container">
+  <div class="header__logo">{{ 'HEADER.BRAND' | translate }}</div>
+
+  <div class="header__actions">
+    @if (!sesionIniciada()) {
+      <button type="button" class="header__login" (click)="abrirModal()">
+        {{ 'HEADER.LOGIN' | translate }}
+      </button>
+    } @else {
+      <span class="header__welcome">{{ 'HEADER.WELCOME' | translate }}, {{ usuarioActual() }}</span>
+      <button type="button" class="header__login" (click)="cerrarSesion()">
+        {{ 'HEADER.LOGOUT' | translate }}
+      </button>
+    }
+
+    <button type="button" class="header__cta">
+      {{ 'HEADER.LINK_CARD' | translate }}
+    </button>
+  </div>
+
+  @if (mostrarModal()) {
+    <div class="header__overlay" (click)="cerrarModal()">
+      <div class="header__modal" (click)="$event.stopPropagation()">
+        <h4>{{ 'HEADER.MODAL_TITLE' | translate }}</h4>
+
+        <form [formGroup]="loginForm" (ngSubmit)="iniciarSesion()">
+          <label>
+            {{ 'HEADER.USER' | translate }}
+            <input type="text" formControlName="usuario" />
+          </label>
+          @if (usuarioCtrl?.invalid && usuarioCtrl?.touched) {
+            <span class="header__field-error">
+              @if (usuarioCtrl?.errors?.['required']) {
+                {{ 'HEADER.USER_REQUIRED' | translate }}
+              }
+              @if (usuarioCtrl?.errors?.['minlength']) {
+                {{ 'HEADER.USER_MINLENGTH' | translate }}
+              }
+            </span>
+          }
+
+          <label>
+            {{ 'HEADER.PASSWORD' | translate }}
+            <input type="password" formControlName="contrasena" />
+          </label>
+          @if (contrasenaCtrl?.invalid && contrasenaCtrl?.touched) {
+            <span class="header__field-error">
+              @if (contrasenaCtrl?.errors?.['required']) {
+                {{ 'HEADER.PASSWORD_REQUIRED' | translate }}
+              }
+              @if (contrasenaCtrl?.errors?.['minlength']) {
+                {{ 'HEADER.PASSWORD_MINLENGTH' | translate }}
+              }
+            </span>
+          }
+
+          @if (errorLogin()) {
+            <p class="header__error">{{ errorLogin() }}</p>
+          }
+
+          <div class="header__modal-actions">
+            <button type="button" class="header__modal-cancel" (click)="cerrarModal()">
+              {{ 'HEADER.CANCEL' | translate }}
+            </button>
+            <button type="submit" class="header__modal-submit">
+              {{ 'HEADER.SUBMIT' | translate }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</header>

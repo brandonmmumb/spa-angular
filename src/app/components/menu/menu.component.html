@@ -1,0 +1,29 @@
+<nav class="menu">
+  <h3 class="menu__title">{{ 'MENU.TITLE' | translate }}</h3>
+
+  @if (cargando()) {
+    <p class="menu__state">{{ 'MENU.LOADING' | translate }}</p>
+  }
+
+  @if (error()) {
+    <p class="menu__state menu__state--error">{{ error() }}</p>
+  }
+
+  @if (!cargando() && !error()) {
+    <ul class="menu__list">
+      @for (cat of categorias(); track cat.id) {
+        <li>
+          <button
+            type="button"
+            class="menu__btn"
+            [class.menu__btn--activo]="estadoBoton(cat.id) === 'activo'"
+            [class.menu__btn--neutro]="estadoBoton(cat.id) === 'neutro'"
+            (click)="seleccionar(cat.id)"
+          >
+            {{ cat.nombre }}
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</nav>

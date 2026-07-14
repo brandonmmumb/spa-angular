@@ -1,0 +1,58 @@
+.menu {
+  text-align: center;
+  padding: 16px 0 32px;
+
+  &__title {
+    font-size: var(--font-size-xl);
+    margin-bottom: 20px;
+  }
+
+  &__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__btn {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+
+    /* Estado neutro */
+    &--neutro {
+      background: var(--color-btn-neutro-bg);
+      color: var(--color-btn-neutro-text);
+    }
+
+    /* Estado hover (aplica sobre el neutro, no sobre el activo) */
+    &--neutro:hover {
+      background: var(--color-btn-hover-bg);
+    }
+
+    /* Estado activo */
+    &--activo {
+      background: var(--color-btn-activo-bg);
+      color: var(--color-btn-activo-text);
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+
+  &__state {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+
+    &--error {
+      color: #c0392b;
+    }
+  }
+}

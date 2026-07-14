@@ -1,0 +1,56 @@
+{
+  "HEADER": {
+    "BRAND": "SPA",
+    "LOGIN": "Iniciar sesión",
+    "LOGOUT": "Cerrar sesión",
+    "WELCOME": "Hola",
+    "LINK_CARD": "Vincular tarjeta",
+    "MODAL_TITLE": "Iniciar sesión",
+    "USER": "Usuario",
+    "PASSWORD": "Contraseña",
+    "CANCEL": "Cancelar",
+    "SUBMIT": "Entrar",
+    "USER_REQUIRED": "El usuario es obligatorio",
+    "USER_MINLENGTH": "Mínimo 3 caracteres",
+    "PASSWORD_REQUIRED": "La contraseña es obligatoria",
+    "PASSWORD_MINLENGTH": "Mínimo 8 caracteres"
+  },
+  "TABLE": {
+    "TITLE_PREFIX": "Vincula tu",
+    "TITLE_HIGHLIGHT": "tarjeta empresarial",
+    "TITLE_SUFFIX": "para desbloquear cashback",
+    "COL_RECOMMENDED": "Configuración recomendada",
+    "COL_CUSTOM": "Configuración personalizada",
+    "ROW_1": "Compartir historial de transacciones",
+    "ROW_2": "Notificaciones de nuevas ofertas",
+    "ROW_3": "Recomendaciones personalizadas",
+    "ROW_4": "Recordatorios de vencimiento",
+    "ROW_5": "Reportes mensuales",
+    "SUBMIT": "Confirmar preferencias"
+  },
+  "MENU": {
+    "TITLE": "Explora los cupones instantáneos",
+    "LOADING": "Cargando categorías..."
+  },
+  "MARCA": {
+    "FEATURED": "Cupones instantáneos destacados",
+    "SORT_NAME": "Nombre",
+    "SORT_DESC": "Descripción",
+    "VIEW_MOSAIC": "Mosaico",
+    "VIEW_GALLERY": "Galería",
+    "LOADING": "Cargando marcas...",
+    "FIXED_LABEL": "Instantáneo",
+    "MORE_BUTTON": "Ver más cupones instantáneos"
+  },
+  "DETALLE": {
+    "TITLE": "Desbloquea todo el poder de",
+    "LOADING": "Cargando destacados...",
+    "FIXED_LABEL": "Cashback",
+    "CTA": "Vincular tarjeta ahora"
+  },
+  "FOOTER": {
+    "TERMS": "Términos",
+    "PRIVACY": "Privacidad",
+    "CONTACT": "Contacto"
+  }
+}

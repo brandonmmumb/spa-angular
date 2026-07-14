@@ -1,0 +1,134 @@
+.marca {
+  padding: 24px 0 40px;
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  &__heading {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__controls {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  &__sort,
+  &__view-toggle {
+    display: flex;
+    gap: 6px;
+    background: var(--color-bg-soft);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+  }
+
+  &__sort-btn,
+  &__view-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+
+    &--active {
+      background: var(--color-bg);
+      color: var(--color-primary);
+      box-shadow: var(--shadow-card);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  &__state {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+
+    &--error {
+      color: #c0392b;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+
+    &--galeria {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    background: var(--color-bg);
+    box-shadow: var(--shadow-card);
+  }
+
+  &__logo {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    margin-bottom: 12px;
+  }
+
+  &__label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-promo);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  &__name {
+    font-size: var(--font-size-sm);
+    margin-bottom: 4px;
+  }
+
+  &__promo {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+
+  &__more {
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  &__more-btn {
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-primary);
+
+    &:hover {
+      background: var(--color-bg-soft);
+    }
+  }
+
+  @media (max-width: 900px) {
+    &__grid,
+    &__grid--galeria {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    &__grid,
+    &__grid--galeria {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+<footer class="footer container">
+  <div class="footer__links">
+    <a href="javascript:void(0)">{{ 'FOOTER.TERMS' | translate }}</a>
+    <a href="javascript:void(0)">{{ 'FOOTER.PRIVACY' | translate }}</a>
+    <a href="javascript:void(0)">{{ 'FOOTER.CONTACT' | translate }}</a>
+  </div>
+
+  <div class="footer__lang">
+    <button
+      type="button"
+      [class.footer__lang-btn--active]="idiomaActual() === 'es'"
+      class="footer__lang-btn"
+      (click)="cambiarIdioma('es')"
+    >
+      ES
+    </button>
+    <button
+      type="button"
+      [class.footer__lang-btn--active]="idiomaActual() === 'en'"
+      class="footer__lang-btn"
+      (click)="cambiarIdioma('en')"
+    >
+      EN
+    </button>
+  </div>
+
+  <p class="footer__copy">© {{ anioActual }} SPA</p>
+</footer>

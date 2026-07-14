@@ -1,0 +1,56 @@
+{
+  "HEADER": {
+    "BRAND": "SPA",
+    "LOGIN": "Log in",
+    "LOGOUT": "Log out",
+    "WELCOME": "Hi",
+    "LINK_CARD": "Link business card",
+    "MODAL_TITLE": "Log in",
+    "USER": "Username",
+    "PASSWORD": "Password",
+    "CANCEL": "Cancel",
+    "SUBMIT": "Sign in",
+    "USER_REQUIRED": "Username is required",
+    "USER_MINLENGTH": "Minimum 3 characters",
+    "PASSWORD_REQUIRED": "Password is required",
+    "PASSWORD_MINLENGTH": "Minimum 8 characters"
+  },
+  "TABLE": {
+    "TITLE_PREFIX": "Link your",
+    "TITLE_HIGHLIGHT": "business card",
+    "TITLE_SUFFIX": "to unlock cashback offers",
+    "COL_RECOMMENDED": "Recommended settings",
+    "COL_CUSTOM": "Custom settings",
+    "ROW_1": "Share transaction history",
+    "ROW_2": "New offers notifications",
+    "ROW_3": "Personalized recommendations",
+    "ROW_4": "Expiration reminders",
+    "ROW_5": "Monthly reports",
+    "SUBMIT": "Confirm preferences"
+  },
+  "MENU": {
+    "TITLE": "Explore Instant Coupons",
+    "LOADING": "Loading categories..."
+  },
+  "MARCA": {
+    "FEATURED": "Featured Instant Coupons",
+    "SORT_NAME": "Name",
+    "SORT_DESC": "Description",
+    "VIEW_MOSAIC": "Mosaic",
+    "VIEW_GALLERY": "Gallery",
+    "LOADING": "Loading brands...",
+    "FIXED_LABEL": "Instant",
+    "MORE_BUTTON": "More Instant Coupons"
+  },
+  "DETALLE": {
+    "TITLE": "Unlock the full power of",
+    "LOADING": "Loading highlights...",
+    "FIXED_LABEL": "Cashback",
+    "CTA": "Link your card now"
+  },
+  "FOOTER": {
+    "TERMS": "Terms",
+    "PRIVACY": "Privacy",
+    "CONTACT": "Contact"
+  }
+}

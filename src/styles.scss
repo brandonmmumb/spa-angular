@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Paleta de colores global (según mockup)
+   ========================================================================== */
+:root {
+  /* Colores primarios (tomados del mockup) */
+  --color-primary: #1b1f5e;        /* Azul marino - banda "Unlock the full power of" */
+  --color-primary-dark: #0c0f38;   /* Azul marino más oscuro, extremo del degradado */
+  --color-accent: #2f5fe0;         /* Azul vivo - texto "unlock cashback" */
+  --color-cta: #1b1f5e;            /* Botones CTA ("Link your card", "Unlock...") */
+
+  /* Estados de botones (Menu) - la píldora activa en el mockup es carbón/negra */
+  --color-btn-neutro-bg: #f2f3f7;
+  --color-btn-neutro-text: #53565f;
+  --color-btn-hover-bg: #e3e5ee;
+  --color-btn-activo-bg: #17181c;
+  --color-btn-activo-text: #ffffff;
+
+  /* Texto */
+  --color-text-primary: #14162b;
+  --color-text-secondary: #6b7280;
+  --color-text-promo: #c9971f;     /* dorado/ámbar de las promos ("Get 40% off") */
+
+  /* Superficies */
+  --color-bg: #ffffff;
+  --color-bg-soft: #f7f8fc;
+  --color-border: #e7e9f0;
+
+  /* Tipografía: sans-serif geométrica, títulos compactos con letter-spacing negativo */
+  --font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.25rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --letter-spacing-heading: -0.02em;
+
+  /* Layout */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-card: 0 4px 16px rgba(23, 33, 122, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-base);
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-heading);
+}
+p { margin: 0; }
+button { font-family: inherit; cursor: pointer; }
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}

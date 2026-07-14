@@ -1,0 +1,101 @@
+.detalle {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #fff;
+  padding: 56px 0;
+
+  &__blur-bg {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(40px);
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(255, 255, 255, 0.06), transparent 45%);
+    pointer-events: none;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__title {
+    font-size: var(--font-size-2xl);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  &__state {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+
+    &--error {
+      color: #ffb4a2;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  &__card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    backdrop-filter: blur(6px);
+  }
+
+  &__img {
+    width: 100%;
+    height: 96px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+  }
+
+  &__fixed-label {
+    font-size: var(--font-size-xs);
+    color: #ffd166;
+    text-transform: uppercase;
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: 4px;
+  }
+
+  &__name {
+    font-size: var(--font-size-sm);
+    margin-bottom: 2px;
+  }
+
+  &__promo {
+    font-size: var(--font-size-xs);
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  &__cta {
+    text-align: center;
+    margin-top: 32px;
+  }
+
+  &__cta-btn {
+    background: #fff;
+    color: var(--color-primary);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-weight: var(--font-weight-semibold);
+
+    &:hover {
+      background: var(--color-bg-soft);
+    }
+  }
+
+  @media (max-width: 900px) {
+    &__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
