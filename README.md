@@ -78,14 +78,4 @@ crudos de HTTP a los componentes.
   afectando a **todos** los componentes que usan el pipe `translate`.
 - **Componente principal**: junta los 6 componentes + paleta de
   colores/tipografía centralizada en `styles.scss` (variables CSS).
-
-## Notas y supuestos
-
-- El campo `descripción` (con tilde) de la API de Categorías se respeta tal
-  cual en la interfaz `MenuItemApi`, pero se mapea a un modelo interno limpio
-  (`Categoria { id, nombre }`) para no arrastrar el detalle de la tilde por
-  toda la app.
-- No se proveyó endpoint de autenticación, así que el login del Header es
-  una simulación local (válida para efectos de UI/UX del examen).
-- El campo `descripción` de Marcas se usa como `promo_marca` según se
-  confirmó en la conversación de requerimientos.
+  
