@@ -57,7 +57,7 @@
     <p class="marca__state marca__state--error">{{ error() }}</p>
   }
 
-  @defer ( when !cargando() && !error()) {
+  @defer ( when !cargando() && !error(); prefetch on idle) {
       <div class="marca__grid" [class.marca__grid--galeria]="viewMode() === 'galeria'">
       @for (item of marcasVisibles(); track item.id) {
         <article class="marca__card">
