@@ -25,7 +25,7 @@ export class TableComponent {
     { id: 'row5', labelKey: 'TABLE.ROW_5' },
   ];
 
-  /** Selección por fila: 'recomendado' | 'personalizado' */
+
   selecciones = signal<Record<string, Opcion>>(
     Object.fromEntries(this.filas.map((f) => [f.id, 'recomendado' as Opcion]))
   );

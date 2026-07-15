@@ -24,7 +24,6 @@ import { FooterComponent } from './components/footer/footer.component';
 export class AppComponent {
   private translate = inject(TranslateService);
 
-  /** Categoría activa seleccionada en el Menu, se pasa como input al Marca */
   idCategoriaActiva = signal<number | null>(null);
 
   constructor() {

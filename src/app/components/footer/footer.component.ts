@@ -19,9 +19,6 @@ export class FooterComponent {
 
   cambiarIdioma(idioma: Idioma): void {
     this.idiomaActual.set(idioma);
-    // Este cambio afecta a TODA la aplicación, ya que TranslateService es un
-    // servicio singleton (providedIn root vía forRoot) compartido por todos
-    // los componentes que usan el translate".
     this.translate.use(idioma);
   }
 }

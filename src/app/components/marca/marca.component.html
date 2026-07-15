@@ -57,17 +57,18 @@
     <p class="marca__state marca__state--error">{{ error() }}</p>
   }
 
-  @if (!cargando() && !error()) {
-    <div class="marca__grid" [class.marca__grid--galeria]="viewMode() === 'galeria'">
+  @defer ( when !cargando() && !error()) {
+      <div class="marca__grid" [class.marca__grid--galeria]="viewMode() === 'galeria'">
       @for (item of marcasVisibles(); track item.id) {
         <article class="marca__card">
-          <img class="marca__logo" [src]="item.imagen" [alt]="item.nombreMarca" />
+          <img class="marca__logo" [src]="item.imagen" [alt]="item.nombreMarca" (error)="onImagenError($event)" />
           <p class="marca__label">{{ 'MARCA.FIXED_LABEL' | translate }}</p>
           <h5 class="marca__name">{{ item.nombreMarca }}</h5>
           <p class="marca__promo">{{ item.promo }}</p>
         </article>
       }
     </div>
+    
 
     @if (hayMasElementos()) {
       <div class="marca__more">

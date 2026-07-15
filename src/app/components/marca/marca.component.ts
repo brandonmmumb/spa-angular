@@ -5,11 +5,13 @@ import {
   effect,
   signal,
   computed,
+  DestroyRef,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MarcaService } from '../../core/services/marca.service';
-import { Marca, mapMarca, ViewMode, SortField, SortDir } from '../../core/models/marca.model';
+import { Marca, mapMarca, ViewMode, SortField, SortDir, MARCA_DUMMY_IMAGE } from '../../core/models/marca.model';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 const PAGE_SIZE_INICIAL = 7;
 
@@ -22,8 +24,7 @@ const PAGE_SIZE_INICIAL = 7;
 })
 export class MarcaComponent {
   private marcaService = inject(MarcaService);
-
-  /** Input signal: id de categoría seleccionada en el Menu */
+  private destroyRef = inject(DestroyRef)
   idCategoria = input<number | null>(null);
 
   marcas = signal<Marca[]>([]);
@@ -35,32 +36,41 @@ export class MarcaComponent {
   sortDir = signal<SortDir>('asc');
   displayCount = signal<number>(PAGE_SIZE_INICIAL);
 
+  onImagenError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+  if (img.src !== MARCA_DUMMY_IMAGE) {
+    img.src = MARCA_DUMMY_IMAGE;
+  }
+  }
+
   /** Marcas ordenadas según el criterio elegido */
   marcasOrdenadas = computed<Marca[]>(() => {
-    const items = [...this.marcas()];
-    const field = this.sortField();
-    const dir = this.sortDir();
+  const items = [...this.marcas()];
+  const field = this.sortField();
+  const dir = this.sortDir();
 
-    items.sort((a, b) => {
-      const valA = (field === 'nombre' ? a.nombreMarca : a.promo).toLowerCase();
-      const valB = (field === 'nombre' ? b.nombreMarca : b.promo).toLowerCase();
-      const cmp = valA.localeCompare(valB);
-      return dir === 'asc' ? cmp : -cmp;
-    });
-
-    return items;
+  items.sort((a, b) => {
+    const valA = (field === 'nombre' ? a.nombreMarca : a.promo) ?? '';
+    const valB = (field === 'nombre' ? b.nombreMarca : b.promo) ?? '';
+    const cmp = valA.toLowerCase().localeCompare(valB.toLowerCase());
+    return dir === 'asc' ? cmp : -cmp;
   });
 
+  return items;
+});
+
   /** Marcas visibles según el paginado actual */
-  marcasVisibles = computed<Marca[]>(() => this.marcasOrdenadas().slice(0, this.displayCount()));
+  marcasVisibles = computed<Marca[]>(() =>
+  (this.marcasOrdenadas() ?? []).slice(0, this.displayCount())
+);
 
   hayMasElementos = computed<boolean>(() => this.displayCount() < this.marcas().length);
 
   constructor() {
-    // Cada vez que cambia la categoría seleccionada, recargamos las marcas
+    // Cada vez que cambia la categoría seleccionada, se recargan las marcas
     effect(() => {
       const id = this.idCategoria();
-      if (id !== null) {
+      if (id != null) {
         this.cargarMarcas(id);
       }
     });
@@ -71,7 +81,10 @@ export class MarcaComponent {
     this.error.set(null);
     this.displayCount.set(PAGE_SIZE_INICIAL);
 
-    this.marcaService.getMarcasByCategoria(idMenu).subscribe({
+    this.marcaService.getMarcasByCategoria(idMenu)
+    .pipe
+    (takeUntilDestroyed(this.destroyRef))
+    .subscribe({
       next: (resp) => {
         if (resp.error) {
           this.error.set(resp.message || 'Error al obtener marcas');
