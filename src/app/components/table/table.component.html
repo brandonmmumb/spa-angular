@@ -18,20 +18,26 @@
         <tr>
           <td class="table__label">{{ fila.labelKey | translate }}</td>
           <td class="table__radio-cell">
-            <input
-              type="radio"
-              [name]="fila.id"
-              [checked]="estaSeleccionado(fila.id, 'recomendado')"
-              (change)="seleccionar(fila.id, 'recomendado')"
-            />
+            <label class="table__radio">
+              <input
+                type="radio"
+                [name]="fila.id"
+                [checked]="estaSeleccionado(fila.id, 'personalizado')"
+                (change)="seleccionar(fila.id, 'personalizado')"
+              />
+              <span class="table__radio-mark"></span>
+            </label>
           </td>
           <td class="table__radio-cell">
-            <input
-              type="radio"
-              [name]="fila.id"
-              [checked]="estaSeleccionado(fila.id, 'personalizado')"
-              (change)="seleccionar(fila.id, 'personalizado')"
-            />
+            <label class="table__radio">
+              <input
+                type="radio"
+                [name]="fila.id"
+                [checked]="estaSeleccionado(fila.id, 'personalizado')"
+                (change)="seleccionar(fila.id, 'personalizado')"
+              />
+              <span class="table__radio-mark"></span>
+            </label>
           </td>
         </tr>
       }
